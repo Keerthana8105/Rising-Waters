@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        🌊 Rising Waters
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/">Predict Again</a></li>
+    </ul>
+
+</nav>
+
+<div class="result-container">
+
+    {% if "High" in prediction %}
+
+    <div class="result-card danger">
+
+        <div class="emoji">
+            ⚠️
+        </div>
+
+        <h1>High Flood Risk</h1>
+
+        <p class="prediction-text">
+
+            {{ prediction }}
+
+        </p>
+
+        <h3>Recommended Actions</h3>
+
+        <ul>
+
+            <li>Move to higher ground if required.</li>
+
+            <li>Follow official weather alerts.</li>
+
+            <li>Keep emergency supplies ready.</li>
+
+            <li>Avoid driving through flooded roads.</li>
+
+            <li>Protect important documents.</li>
+
+        </ul>
+
+    {% else %}
+
+    <div class="result-card safe">
+
+        <div class="emoji">
+            ✅
+        </div>
+
+        <h1>Low Flood Risk</h1>
+
+        <p class="prediction-text">
+
+            {{ prediction }}
+
+        </p>
+
+        <h3>Status</h3>
+
+        <ul>
+
+            <li>No immediate flood threat detected.</li>
+
+            <li>Weather conditions appear normal.</li>
+
+            <li>Continue monitoring rainfall updates.</li>
+
+            <li>Stay informed through local authorities.</li>
+
+        </ul>
+
+    {% endif %}
+
+        <a href="/" class="back-btn">
+
+            🔄 Predict Again
+
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>
+
+        IBM SkillsBuild AI & ML Project • Rising Waters • Developed by <b>Keerthana K</b>
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>

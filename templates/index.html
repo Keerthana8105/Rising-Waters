@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rising Waters | Flood Prediction System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+
+        🌊 Rising Waters
+
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="#about">About</a></li>
+
+        <li><a href="#predict">Predict</a></li>
+
+    </ul>
+
+</nav>
+
+<header class="hero">
+
+    <div class="hero-text">
+
+        <h1>Flood Prediction Using Machine Learning</h1>
+
+        <p>
+
+            Predict flood risks using rainfall and weather parameters.
+            This project helps improve disaster preparedness by providing
+            early flood risk prediction.
+
+        </p>
+
+        <a href="#predict" class="hero-btn">Predict Now</a>
+
+    </div>
+
+</header>
+
+<section class="weather">
+
+    <div class="weather-card">
+        <div class="icon">🌡️</div>
+        <h3>Temperature</h3>
+        <p>Real-time Weather Input</p>
+    </div>
+
+    <div class="weather-card">
+        <div class="icon">💧</div>
+        <h3>Humidity</h3>
+        <p>Atmospheric Moisture</p>
+    </div>
+
+    <div class="weather-card">
+        <div class="icon">☁️</div>
+        <h3>Cloud Cover</h3>
+        <p>Cloud Density</p>
+    </div>
+
+    <div class="weather-card">
+        <div class="icon">🌧️</div>
+        <h3>Rainfall</h3>
+        <p>Historical Data</p>
+    </div>
+
+</section>
+
+<!-- <section class="stats">
+
+    <div class="stat-card">
+
+        <h2>99.13%</h2>
+
+        <p>Cross Validation Accuracy</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>Random Forest</h2>
+
+        <p>Best Performing Model</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>10</h2>
+
+        <p>Weather Features</p>
+
+    </div>
+
+</section> -->
+<section class="stats">
+
+<div class="stat-card">
+
+<h2>99.13%</h2>
+
+<p>Model Accuracy</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>1200+</h2>
+
+<p>Training Samples</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>Random Forest</h2>
+
+<p>Best ML Algorithm</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>10</h2>
+
+<p>Prediction Features</p>
+
+</div>
+
+</section>
+
+<section id="predict">
+
+<div class="form-container">
+
+<h2>Flood Risk Prediction</h2>
+
+<form action="/predict" method="POST">
+
+<input type="number" step="any" name="Temp" placeholder="🌡 Temperature (°C)" required>
+
+<input type="number" step="any" name="Humidity" placeholder="💧 Humidity (%)" required>
+
+<input type="number" step="any" name="Cloud-Cover" placeholder="☁ Cloud Cover (%)" required>
+
+<input type="number" step="any" name="ANNUAL" placeholder="🌧 Annual Rainfall (mm)" required>
+
+<input type="number" step="any" name="Jan-Feb" placeholder="January - February Rainfall" required>
+
+<input type="number" step="any" name="Mar-May" placeholder="March - May Rainfall" required>
+
+<input type="number" step="any" name="Jun-Sep" placeholder="June - September Rainfall" required>
+
+<input type="number" step="any" name="Oct-Dec" placeholder="October - December Rainfall" required>
+
+<input type="number" step="any" name="avgjune" placeholder="Average June Rainfall" required>
+
+<input type="number" step="any" name="sub" placeholder="Subdivision Rainfall" required>
+<!-- input type="number" step="any" name="Cloud_Cover" placeholder="☁ Cloud Cover (%)" required>
+
+<input type="number" step="any" name="Jan_Feb" placeholder="January - February Rainfall" required>
+
+<input type="number" step="any" name="Mar_May" placeholder="March - May Rainfall" required>
+
+<input type="number" step="any" name="Jun_Sep" placeholder="June - September Rainfall" required>
+
+<input type="number" step="any" name="Oct_Dec" placeholder="October - December Rainfall" required> -->
+
+<button type="submit">
+
+Predict Flood Risk
+
+</button>
+<p class="note">
+
+⚠️ This prediction is based on historical weather data and should be used as an assistive tool, not as an official emergency warning.
+
+</p>
+
+</form>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="about">
+
+<h2>About Rising Waters</h2>
+
+<p>
+
+Rising Waters is an AI-powered Flood Prediction System built using
+Machine Learning and Flask.
+
+The application analyzes rainfall and weather conditions to estimate
+the possibility of floods.
+
+The objective is to support disaster preparedness by enabling
+timely prediction using historical weather datasets.
+
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>🌊 Rising Waters</h2>
+
+<p>
+
+Machine Learning Based Flood Prediction System
+
+</p>
+
+<p>
+
+Developed by <strong>K.Keerthana</strong>
+
+</p>
+
+<p>
+
+Artificial Intelligence and Machine Learning | 2026
+
+</p>
+
+</footer>
+
+</body>
+
+</html>

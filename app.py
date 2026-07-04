@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 import pickle
 import pandas as pd
+import os
 
 app = Flask(__name__)
 
@@ -21,9 +22,7 @@ def about():
 
 @app.route("/predict", methods=["POST"])
 def predict():
-
     try:
-
         # Read values from the form
         features = {
             "Temp": float(request.form["Temp"]),
@@ -37,10 +36,8 @@ def predict():
             "avgjune": float(request.form["avgjune"]),
             "sub": float(request.form["sub"])
         }
-
         # Create DataFrame with correct column names
         data = pd.DataFrame([features])
-
         # Scale the input
         data_scaled = scaler.transform(data)
 
@@ -59,4 +56,5 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port, debug=False)
